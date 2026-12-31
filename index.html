@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEARPULSE 電競裝備館 - 專業遊戲周邊配件範例商店</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC 與 Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#09090b',
+                            card: '#121216',
+                            cardHover: '#18181f',
+                            border: '#27272a',
+                            cyan: '#06b6d4',
+                            cyanGlow: '#22d3ee',
+                            purple: '#8b5cf6',
+                            purpleGlow: '#a78bfa'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂捲軸與微光效果 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+        .neon-text-cyan {
+            text-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+        }
+        .neon-border-hover:hover {
+            box-shadow: 0 0 24px -6px rgba(6, 182, 212, 0.35), 0 0 12px -4px rgba(139, 92, 246, 0.25);
+        }
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-cyber-bg text-zinc-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+    <!-- 頂部公告列 -->
+    <div class="bg-gradient-to-r from-cyan-600 via-purple-600 to-cyan-600 text-white text-xs sm:text-sm font-medium py-2 px-4 text-center">
+        全館消費滿 <span class="font-bold">NT$ 2,500</span> 享免運優惠｜本網站為前端互動範例商店，所有訂單皆為模擬展示
+    </div>
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-40 bg-cyber-bg/85 backdrop-blur-xl border-b border-cyber-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- 品牌 Logo -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="text-lg sm:text-xl font-black tracking-wider bg-gradient-to-r from-white via-cyan-200 to-purple-300 bg-clip-text text-transparent">GEARPULSE</span>
+                        <span class="text-[10px] tracking-[0.2em] text-zinc-400 font-medium mt-0.5">電競裝備館</span>
+                    </div>
+                </a>
+
+                <!-- 分類快捷連結 (桌面版顯示) -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-300">
+                    <button onclick="quickFilter('全部')" class="hover:text-cyan-400 transition-colors">全部裝備</button>
+                    <button onclick="quickFilter('遊戲手把')" class="hover:text-cyan-400 transition-colors">遊戲手把</button>
+                    <button onclick="quickFilter('機械鍵盤')" class="hover:text-cyan-400 transition-colors">機械鍵盤</button>
+                    <button onclick="quickFilter('電競滑鼠')" class="hover:text-cyan-400 transition-colors">電競滑鼠</button>
+                    <button onclick="quickFilter('耳機麥克風')" class="hover:text-cyan-400 transition-colors">耳機麥克風</button>
+                </nav>
+
+                <!-- 搜尋欄與購物車 -->
+                <div class="flex items-center gap-3 flex-1 justify-end max-w-md">
+                    <div class="relative w-full max-w-xs hidden sm:block">
+                        <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="searchInput" type="text" placeholder="搜尋鍵盤、滑鼠、手把..."
+                               class="w-full bg-zinc-900/90 border border-zinc-700/80 rounded-full pl-10 pr-4 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 transition-all">
+                    </div>
+
+                    <!-- 購物車按鈕 -->
+                    <button id="openCartBtn" aria-label="開啟購物車"
+                            class="relative p-2.5 sm:px-4 sm:py-2 rounded-full bg-zinc-900 border border-zinc-700 hover:border-cyan-400/80 text-zinc-100 flex items-center gap-2 transition-all hover:bg-zinc-800 shrink-0">
+                        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline text-sm font-medium">購物車</span>
+                        <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-gradient-to-r from-cyan-500 to-purple-500 text-white rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 手機版搜尋欄 -->
+            <div class="pb-3 sm:hidden">
+                <div class="relative w-full">
+                    <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input id="searchInputMobile" type="text" placeholder="搜尋鍵盤、滑鼠、手把..."
+                           class="w-full bg-zinc-900 border border-zinc-700 rounded-full pl-10 pr-4 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-cyan-400">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主視覺橫幅 (Hero Banner) -->
+    <section class="relative overflow-hidden border-b border-cyber-border bg-grid-pattern">
+        <!-- 背景光暈 -->
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyan-500/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        2026 旗艦系列震撼登場
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                        釋放極致反應<br>
+                        <span class="bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-400 bg-clip-text text-transparent neon-text-cyan">
+                            制霸每一場對決
+                        </span>
+                    </h1>
+                    <p class="text-zinc-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        全新世代「Apex 霍爾磁軸機械鍵盤」與「Vortex Pro 無線電競手把」，專為追求零延遲手感與穩定表現的玩家打造。
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products-section" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-bold shadow-lg shadow-cyan-500/25 transition-all hover:scale-[1.02] active:scale-[0.98]">
+                            立即選購
+                        </a>
+                        <button onclick="openProductModal(1)" class="px-7 py-3.5 rounded-xl bg-zinc-900/90 border border-zinc-700 hover:border-cyan-400/60 text-zinc-100 font-semibold transition-all hover:bg-zinc-800">
+                            查看主打手把
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero 右側特色商品展示卡片 -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    <div onclick="openProductModal(2)" class="cursor-pointer group relative rounded-2xl bg-gradient-to-b from-zinc-900/90 to-zinc-950 border border-zinc-800 hover:border-cyan-500/50 p-4 sm:p-5 transition-all neon-border-hover">
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">熱銷主打</span>
+                        <div class="aspect-square flex items-center justify-center rounded-xl bg-zinc-950/60 mb-4 overflow-hidden">
+                            <!-- 磁軸鍵盤 SVG 插畫 -->
+                            <svg class="w-4/5 h-4/5 group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 140" fill="none">
+                                <rect x="12" y="28" width="176" height="84" rx="10" fill="#18181f" stroke="#22d3ee" stroke-width="2.5"/>
+                                <rect x="22" y="40" width="14" height="14" rx="3" fill="#27272a"/>
+                                <rect x="40" y="40" width="14" height="14" rx="3" fill="#27272a"/>
+                                <rect x="58" y="40" width="14" height="14" rx="3" fill="#27272a"/>
+                                <rect x="76" y="40" width="14" height="14" rx="3" fill="#27272a"/>
+                                <rect x="94" y="40" width="14" height="14" rx="3" fill="#27272a"/>
+                                <rect x="112" y="40" width="14" height="14" rx="3" fill="#27272a"/>
+                                <rect x="130" y="40" width="14" height="14" rx="3" fill="#27272a"/>
+                                <rect x="148" y="40" width="30" height="14" rx="3" fill="#8b5cf6"/>
+                                <rect x="22" y="59" width="22" height="14" rx="3" fill="#27272a"/>
+                                <rect x="48" y="59" width="14" height="14" rx="3" fill="#06b6d4"/>
+                                <rect x="66" y="59" width="14" height="14" rx="3" fill="#06b6d4"/>
+                                <rect x="84" y="59" width="14" height="14" rx="3" fill="#06b6d4"/>
+                                <rect x="102" y="59" width="14" height="14" rx="3" fill="#27272a"/>
+                                <rect x="120" y="59" width="14" height="14" rx="3" fill="#27272a"/>
+                                <rect x="138" y="59" width="14" height="14" rx="3" fill="#27272a"/>
+                                <rect x="156" y="59" width="22" height="14" rx="3" fill="#27272a"/>
+                                <rect x="22" y="78" width="28" height="14" rx="3" fill="#27272a"/>
+                                <rect x="54" y="78" width="84" height="14" rx="3" fill="#3f3f46"/>
+                                <rect x="142" y="78" width="16" height="14" rx="3" fill="#27272a"/>
+                                <rect x="162" y="78" width="16" height="14" rx="3" fill="#8b5cf6"/>
+                                <rect x="30" y="100" width="140" height="3" rx="1.5" fill="url(#kbGlow)"/>
+                                <defs>
+                                    <linearGradient id="kbGlow" x1="30" y1="100" x2="170" y2="100" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#22d3ee"/>
+                                        <stop offset="1" stop-color="#a78bfa"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-sm sm:text-base text-white group-hover:text-cyan-300 transition-colors truncate">Apex 75 磁軸機械鍵盤</h3>
+                        <p class="text-cyan-400 font-bold text-sm mt-1">NT$ 4,690</p>
+                    </div>
+
+                    <div onclick="openProductModal(1)" class="cursor-pointer group relative rounded-2xl bg-gradient-to-b from-zinc-900/90 to-zinc-950 border border-zinc-800 hover:border-purple-500/50 p-4 sm:p-5 transition-all neon-border-hover mt-6">
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">旗艦新品</span>
+                        <div class="aspect-square flex items-center justify-center rounded-xl bg-zinc-950/60 mb-4 overflow-hidden">
+                            <!-- 電競手把 SVG 插畫 -->
+                            <svg class="w-4/5 h-4/5 group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 140" fill="none">
+                                <path d="M58 40C42 40 30 56 26 78C22 100 32 114 44 114C56 114 66 96 76 92H124C134 96 144 114 156 114C168 114 178 100 174 78C170 56 158 40 142 40H58Z" fill="#18181f" stroke="#a78bfa" stroke-width="2.5"/>
+                                <circle cx="64" cy="68" r="11" fill="#09090b" stroke="#22d3ee" stroke-width="2"/>
+                                <circle cx="64" cy="68" r="5" fill="#22d3ee"/>
+                                <circle cx="118" cy="82" r="9" fill="#09090b" stroke="#a78bfa" stroke-width="2"/>
+                                <circle cx="118" cy="82" r="4" fill="#a78bfa"/>
+                                <rect x="78" y="76" width="12" height="4" rx="2" fill="#52525b"/>
+                                <rect x="82" y="72" width="4" height="12" rx="2" fill="#52525b"/>
+                                <circle cx="136" cy="56" r="4" fill="#22d3ee"/>
+                                <circle cx="146" cy="64" r="4" fill="#a78bfa"/>
+                                <circle cx="136" cy="72" r="4" fill="#34d399"/>
+                                <circle cx="126" cy="64" r="4" fill="#f472b6"/>
+                                <rect x="92" y="52" width="16" height="4" rx="2" fill="#22d3ee"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-sm sm:text-base text-white group-hover:text-purple-300 transition-colors truncate">Vortex Pro 無線手把</h3>
+                        <p class="text-purple-400 font-bold text-sm mt-1">NT$ 2,890</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 商品瀏覽區 -->
+    <main id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- 篩選列與排序控制 -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <!-- 分類按鈕 -->
+            <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
+                <!-- 由 JS 動態產生 -->
+            </div>
+
+            <!-- 排序下拉與結果數 -->
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                <span id="productCount" class="text-sm text-zinc-400">顯示 8 件商品</span>
+                <select id="sortSelect" aria-label="商品排序"
+                        class="bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-2 text-sm text-zinc-100 focus:outline-none focus:border-cyan-400 cursor-pointer">
+                    <option value="featured">推薦排序</option>
+                    <option value="popular">熱門程度</option>
+                    <option value="price-asc">價格：低到高</option>
+                    <option value="price-desc">價格：高到低</option>
+                    <option value="rating">評分最高</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 商品網格 -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            <!-- 由 JS 動態渲染 -->
+        </div>
+
+        <!-- 無搜尋結果提示 -->
+        <div id="emptyState" class="hidden py-20 text-center">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-500">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-zinc-200">找不到符合條件的裝備</h3>
+            <p class="text-sm text-zinc-400 mt-1 mb-5">試試看其他關鍵字或切換回「全部」分類。</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/30 text-sm font-medium transition-colors">
+                重設所有篩選
+            </button>
+        </div>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="border-t border-cyber-border bg-zinc-950 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-black tracking-wider text-white">GEARPULSE 電競裝備館</span>
+                    </div>
+                    <p class="text-sm text-zinc-400 max-w-md leading-relaxed">
+                        本網站為前端互動式電商網頁範例，展示商品瀏覽、篩選排序、詳情彈窗與購物車結帳流程。所有商品價格、庫存與訂單皆為模擬資料，不會進行實際扣款或出貨。
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-bold text-zinc-200 mb-4 tracking-wider">商品分類</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><button onclick="quickFilter('遊戲手把')" class="hover:text-cyan-400 transition-colors">遊戲手把</button></li>
+                        <li><button onclick="quickFilter('電競滑鼠')" class="hover:text-cyan-400 transition-colors">電競滑鼠</button></li>
+                        <li><button onclick="quickFilter('機械鍵盤')" class="hover:text-cyan-400 transition-colors">機械鍵盤</button></li>
+                        <li><button onclick="quickFilter('耳機麥克風')" class="hover:text-cyan-400 transition-colors">耳機麥克風</button></li>
+                        <li><button onclick="quickFilter('桌面配件')" class="hover:text-cyan-400 transition-colors">桌面配件</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-bold text-zinc-200 mb-4 tracking-wider">客服與支援</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li>服務時間：週一至週五 10:00 - 19:00</li>
+                        <li>客服信箱：support@gearpulse.example</li>
+                        <li>保固政策：原廠硬體 2 年保固（範例）</li>
+                        <li>免運門檻：全館滿 NT$ 2,500 免運</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-zinc-800/80 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+                <p>© 2026 GEARPULSE 電競裝備館（範例展示用途）</p>
+                <p>Built for interactive e-commerce UI showcase.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 商品詳情彈窗 (Modal) -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-3xl bg-cyber-card border border-zinc-700/80 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <button onclick="closeProductModal()" aria-label="關閉彈窗"
+                    class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-zinc-900/90 border border-zinc-700 text-zinc-300 hover:text-white hover:border-cyan-400 flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div id="modalContent" class="overflow-y-auto p-6 sm:p-8">
+                <!-- 由 JS 動態填入 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 側邊滑出式購物車 (Cart Drawer) -->
+    <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cyber-card border-l border-zinc-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="flex items-center justify-between px-6 py-5 border-b border-zinc-800">
+            <div class="flex items-center gap-2.5">
+                <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+                <h2 class="text-lg font-bold text-white">購物車</h2>
+                <span id="cartDrawerCount" class="text-xs px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300">0 件</span>
+            </div>
+            <button id="closeCartBtn" aria-label="關閉購物車" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 免運門檻提示 -->
+        <div class="px-6 py-3 bg-zinc-900/70 border-b border-zinc-800/80">
+            <p id="freeShippingText" class="text-xs text-zinc-300 mb-2"></p>
+            <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                <div id="freeShippingBar" class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- 購物車商品列表 -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+            <!-- 由 JS 動態填入 -->
+        </div>
+
+        <!-- 購物車底部小計與結帳 -->
+        <div id="cartFooter" class="p-6 border-t border-zinc-800 bg-zinc-950/80 space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-zinc-400">
+                    <span>商品小計</span>
+                    <span id="cartSubtotal">NT$ 0</span>
+                </div>
+                <div class="flex justify-between text-zinc-400">
+                    <span>預估運費</span>
+                    <span id="cartShipping">NT$ 0</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-zinc-800">
+                    <span>結帳總計</span>
+                    <span id="cartTotal" class="text-cyan-400">NT$ 0</span>
+                </div>
+            </div>
+            <button id="checkoutBtn" onclick="processCheckout()"
+                    class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold shadow-lg shadow-cyan-500/20 transition-all">
+                前往模擬結帳
+            </button>
+        </div>
+    </aside>
+
+    <!-- 訂單成立提示彈窗 -->
+    <div id="orderSuccessModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-cyber-card border border-cyan-500/40 rounded-2xl p-6 sm:p-8 text-center shadow-2xl">
+            <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center">
+                <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 class="text-2xl font-black text-white mb-2">模擬訂單成立！</h3>
+            <p class="text-sm text-zinc-400 mb-5">感謝您在 GEARPULSE 電競裝備館體驗下單流程，系統已為您建立模擬訂單。</p>
+            <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 text-left text-sm space-y-2 mb-6">
+                <div class="flex justify-between">
+                    <span class="text-zinc-400">訂單編號</span>
+                    <span id="orderIdDisplay" class="font-mono font-bold text-cyan-300">GP-20260001</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-zinc-400">訂單金額</span>
+                    <span id="orderTotalDisplay" class="font-bold text-white">NT$ 0</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-zinc-400">狀態</span>
+                    <span class="text-emerald-400 font-medium">已確認（展示模式）</span>
+                </div>
+            </div>
+            <button onclick="closeOrderSuccess()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold hover:from-cyan-400 hover:to-purple-500 transition-all">
+                繼續逛逛
+            </button>
+        </div>
+    </div>
+
+    <!-- 輕量通知 Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="px-5 py-2.5 rounded-full bg-zinc-900/95 border border-cyan-500/40 text-zinc-100 text-sm font-medium shadow-xl flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            <span id="toastMessage">已加入購物車</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================
+        // 1. 商品資料定義（8 項範例商品）
+        // =========================
+        const FREE_SHIPPING_THRESHOLD = 2500;
+        const SHIPPING_FEE = 100;
+
+        const categories = ['全部', '遊戲手把', '電競滑鼠', '機械鍵盤', '耳機麥克風', '桌面配件'];
+
+        const products = [
+            {
+                id: 1,
+                name: 'Vortex Pro 無線電競手把',
+                category: '遊戲手把',
+                price: 2890,
+                originalPrice: 3290,
+                rating: 4.9,
+                reviews: 342,
+                badge: '新品',
+                badgeColor: 'purple',
+                shortSpec: '霍爾效應搖桿 / 1000Hz 回報率 / 三模連線',
+                description: '搭載雙霍爾效應電磁搖桿與線性板機，徹底告別飄移問題。支援 2.4GHz 無線、藍牙與有線三模切換，內建 4 顆可編程背鍵與 18 小時長效續航。',
+                warranty: '2 年原廠硬體保固',
+                specs: ['連線方式：2.4GHz / 藍牙 5.3 / Type-C 有線', '回報率：1000Hz（無線/有線）', '電池續航：約 18 小時', '重量：245g'],
+                popularity: 98,
+                svgType: 'controller'
+            },
+            {
+                id: 2,
+                name: 'Apex 75 磁軸機械鍵盤',
+                category: '機械鍵盤',
+                price: 4690,
+                originalPrice: 5290,
+                rating: 4.9,
+                reviews: 518,
+                badge: '熱銷',
+                badgeColor: 'cyan',
+                shortSpec: 'Rapid Trigger 快速觸發 / 0.1mm 精度 / RGB 燈效',
+                description: '專為競技射擊與音遊打造的 75% 緊湊型磁軸鍵盤，支援 0.1mm 至 4.0mm 觸發鍵程自訂與 Rapid Trigger 急停功能，CNC 鋁合金上蓋提供極致紮實手感。',
+                warranty: '2 年原廠軸體與硬體保固',
+                specs: ['配列：75%（82 鍵）', '軸體：霍爾磁軸（可熱插拔）', '回報率：8000Hz 有線', '鍵帽：雙色注塑 PBT 鍵帽'],
+                popularity: 100,
+                svgType: 'keyboard'
+            },
+            {
+                id: 3,
+                name: 'Phantom Air 超輕量無線滑鼠',
+                category: '電競滑鼠',
+                price: 2590,
+                originalPrice: 2990,
+                rating: 4.8,
+                reviews: 276,
+                badge: '熱銷',
+                badgeColor: 'cyan',
+                shortSpec: '49g 極輕量化 / PAW3950 感應器 / 8K 接收器',
+                description: '僅 49 公克的無打孔對稱鼠身設計，配備旗艦級 PAW3950 光學感應器與光學微動開關，讓你在長時間對戰中也能維持精準流暢的定位感。',
+                warranty: '2 年原廠保固',
+                specs: ['感應器：PAW3950（最高 30,000 DPI）', '重量：49g ± 2g', '續航力：最高 80 小時（1K 模式）', '微動：光學微動（9000 萬次壽命）'],
+                popularity: 95,
+                svgType: 'mouse'
+            },
+            {
+                id: 4,
+                name: 'Nova X7 無線降噪電競耳機',
+                category: '耳機麥克風',
+                price: 3490,
+                originalPrice: 3990,
+                rating: 4.7,
+                reviews: 189,
+                badge: '限時優惠',
+                badgeColor: 'amber',
+                shortSpec: '50mm 石墨烯單體 / 雙向通話降噪 / 記憶棉耳罩',
+                description: '針對 FPS 聽音辨位調校的 50mm 石墨烯驅動單體，搭配超低延遲 2.4GHz 無線傳輸與可拆卸式心型指向麥克風，提供清晰通透的戰術語音體驗。',
+                warranty: '2 年原廠保固',
+                specs: ['單體：50mm 石墨烯釹磁鐵單體', '連線：2.4GHz / 藍牙 / 3.5mm', '重量：278g', '續航力：最高 45 小時'],
+                popularity: 88,
+                svgType: 'headset'
+            },
+            {
+                id: 5,
+                name: 'PulsePad 控制型電競滑鼠墊',
+                category: '桌面配件',
+                price: 790,
+                originalPrice: 990,
+                rating: 4.8,
+                reviews: 412,
+                badge: '限時優惠',
+                badgeColor: 'amber',
+                shortSpec: '490×420mm XL 尺寸 / 細面微澀 / 防滑底膠',
+                description: '採用高密度編織纖維表面，在滑動啟動與煞停控制之間取得完美平衡。低於墊面的沉降式包邊設計，手腕摩擦零干擾。',
+                warranty: '6 個月工藝瑕疵保固',
+                specs: ['尺寸：490 × 420 × 4 mm', '表面：細面微控布面', '底部：日本高密度防滑底膠', '包邊：沉降式細密鎖邊'],
+                popularity: 86,
+                svgType: 'mousepad'
+            },
+            {
+                id: 6,
+                name: 'EchoCast USB 電競電容麥克風',
+                category: '耳機麥克風',
+                price: 1990,
+                originalPrice: 2390,
+                rating: 4.7,
+                reviews: 154,
+                badge: '新品',
+                badgeColor: 'purple',
+                shortSpec: '24-bit/96kHz / 觸控靜音 / 內建防噴罩',
+                description: '專為遊戲實況與語音通話設計，插上即用無需額外音效卡。頂部輕觸即可即時靜音並連動燈環提示，底部配有獨立增益旋鈕。',
+                warranty: '1 年原廠保固',
+                specs: ['指向性：心型指向', '取樣率：24-bit / 96kHz', '介面：USB Type-C', '功能：觸控靜音、即時監聽耳機孔'],
+                popularity: 82,
+                svgType: 'mic'
+            },
+            {
+                id: 7,
+                name: 'Titan TKL 矮軸無線鍵盤',
+                category: '機械鍵盤',
+                price: 3890,
+                originalPrice: null,
+                rating: 4.6,
+                reviews: 127,
+                badge: '',
+                badgeColor: '',
+                shortSpec: '超薄 19mm 機身 / 靜音線性軸 / 雙系統切換',
+                description: '結合輕薄美學與機械手感，無須手托也能舒適打字與遊戲。支援一鍵切換 Windows 與 macOS 配列，最多可記憶配對 3 台藍牙裝置。',
+                warranty: '2 年原廠保固',
+                specs: ['配列：80% TKL（87 鍵）', '軸體：客製化靜音矮紅軸', '厚度：最薄處 19mm', '續航力：關閉燈光約 120 小時'],
+                popularity: 79,
+                svgType: 'keyboard'
+            },
+            {
+                id: 8,
+                name: 'HaloBar 雙光源螢幕掛燈',
+                category: '桌面配件',
+                price: 1390,
+                originalPrice: 1690,
+                rating: 4.8,
+                reviews: 231,
+                badge: '熱銷',
+                badgeColor: 'cyan',
+                shortSpec: '非對稱光學 / RGB 氛圍背光 / 無線旋鈕',
+                description: '前光採用非對稱光路精準照亮桌面不反光，後光搭載電競氛圍 RGB 漸層燈效，有效減緩長時間螢幕使用造成的眼部疲勞。',
+                warranty: '1 年原廠保固',
+                specs: ['色溫範圍：2700K - 6500K 無段調節', '演色性：Ra ≥ 95', '控制方式：2.4GHz 無線桌面旋鈕', '供電：USB Type-C'],
+                popularity: 91,
+                svgType: 'lightbar'
+            }
+        ];
+
+        // 狀態管理
+        let activeCategory = '全部';
+        let searchQuery = '';
+        let sortOption = 'featured';
+        let cart = [];
+
+        // 生成精緻的向量商品示意圖（免依賴外部圖片網址）
+        function getProductSVG(type, id) {
+            const accent = id % 2 === 0 ? '#22d3ee' : '#a78bfa';
+            const accent2 = id % 2 === 0 ? '#a78bfa' : '#22d3ee';
+            switch (type) {
+                case 'controller':
+                    return `<svg class="w-4/5 h-4/5 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 200 140" fill="none">
+                        <path d="M58 40C42 40 30 56 26 78C22 100 32 114 44 114C56 114 66 96 76 92H124C134 96 144 114 156 114C168 114 178 100 174 78C170 56 158 40 142 40H58Z" fill="#18181f" stroke="${accent}" stroke-width="2.5"/>
+                        <circle cx="64" cy="68" r="11" fill="#09090b" stroke="${accent2}" stroke-width="2"/><circle cx="64" cy="68" r="5" fill="${accent2}"/>
+                        <circle cx="118" cy="82" r="9" fill="#09090b" stroke="${accent}" stroke-width="2"/><circle cx="118" cy="82" r="4" fill="${accent}"/>
+                        <rect x="78" y="76" width="12" height="4" rx="2" fill="#52525b"/><rect x="82" y="72" width="4" height="12" rx="2" fill="#52525b"/>
+                        <circle cx="136" cy="56" r="4" fill="#22d3ee"/><circle cx="146" cy="64" r="4" fill="#a78bfa"/>
+                        <circle cx="136" cy="72" r="4" fill="#34d399"/><circle cx="126" cy="64" r="4" fill="#f472b6"/>
+                    </svg>`;
+                case 'keyboard':
+                    return `<svg class="w-4/5 h-4/5 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 200 140" fill="none">
+                        <rect x="14" y="30" width="172" height="80" rx="10" fill="#18181f" stroke="${accent}" stroke-width="2.5"/>
+                        <rect x="24" y="42" width="14" height="13" rx="2.5" fill="#27272a"/><rect x="42" y="42" width="14" height="13" rx="2.5" fill="#27272a"/>
+                        <rect x="60" y="42" width="14" height="13" rx="2.5" fill="#27272a"/><rect x="78" y="42" width="14" height="13" rx="2.5" fill="#27272a"/>
+                        <rect x="96" y="42" width="14" height="13" rx="2.5" fill="#27272a"/><rect x="114" y="42" width="14" height="13" rx="2.5" fill="#27272a"/>
+                        <rect x="132" y="42" width="14" height="13" rx="2.5" fill="#27272a"/><rect x="150" y="42" width="26" height="13" rx="2.5" fill="${accent2}"/>
+                        <rect x="24" y="60" width="20" height="13" rx="2.5" fill="#27272a"/><rect x="48" y="60" width="14" height="13" rx="2.5" fill="${accent}"/>
+                        <rect x="66" y="60" width="14" height="13" rx="2.5" fill="${accent}"/><rect x="84" y="60" width="14" height="13" rx="2.5" fill="${accent}"/>
+                        <rect x="102" y="60" width="14" height="13" rx="2.5" fill="#27272a"/><rect x="120" y="60" width="14" height="13" rx="2.5" fill="#27272a"/>
+                        <rect x="138" y="60" width="14" height="13" rx="2.5" fill="#27272a"/><rect x="156" y="60" width="20" height="13" rx="2.5" fill="#27272a"/>
+                        <rect x="24" y="78" width="26" height="13" rx="2.5" fill="#27272a"/><rect x="54" y="78" width="80" height="13" rx="2.5" fill="#3f3f46"/>
+                        <rect x="138" y="78" width="17" height="13" rx="2.5" fill="#27272a"/><rect x="159" y="78" width="17" height="13" rx="2.5" fill="${accent2}"/>
+                        <rect x="34" y="99" width="132" height="3" rx="1.5" fill="${accent}"/>
+                    </svg>`;
+                case 'mouse':
+                    return `<svg class="w-4/5 h-4/5 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 200 140" fill="none">
+                        <rect x="68" y="18" width="64" height="104" rx="32" fill="#18181f" stroke="${accent}" stroke-width="2.5"/>
+                        <line x1="100" y1="18" x2="100" y2="58" stroke="#3f3f46" stroke-width="2"/>
+                        <path d="M68 58H132" stroke="#27272a" stroke-width="2"/>
+                        <rect x="95" y="30" width="10" height="18" rx="5" fill="${accent2}"/>
+                        <circle cx="100" cy="90" r="6" fill="${accent}" opacity="0.8"/>
+                        <path d="M84 114C92 119 108 119 116 114" stroke="${accent2}" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>`;
+                case 'headset':
+                    return `<svg class="w-4/5 h-4/5 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 200 140" fill="none">
+                        <path d="M52 84V66C52 38 73 22 100 22C127 22 148 38 148 66V84" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>
+                        <rect x="42" y="70" width="24" height="44" rx="10" fill="#18181f" stroke="${accent2}" stroke-width="2.5"/>
+                        <rect x="134" y="70" width="24" height="44" rx="10" fill="#18181f" stroke="${accent2}" stroke-width="2.5"/>
+                        <path d="M54 110C54 120 74 124 94 122" stroke="#52525b" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="96" cy="122" r="4.5" fill="${accent}"/>
+                    </svg>`;
+                case 'mousepad':
+                    return `<svg class="w-4/5 h-4/5 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 200 140" fill="none">
+                        <rect x="24" y="32" width="152" height="76" rx="10" fill="#18181f" stroke="${accent}" stroke-width="2.5"/>
+                        <rect x="34" y="42" width="132" height="56" rx="6" fill="#09090b" stroke="#27272a" stroke-dasharray="4 4"/>
+                        <path d="M48 86L84 54L114 78L148 52" stroke="${accent2}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+                    </svg>`;
+                case 'mic':
+                    return `<svg class="w-4/5 h-4/5 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 200 140" fill="none">
+                        <rect x="80" y="22" width="40" height="62" rx="20" fill="#18181f" stroke="${accent}" stroke-width="2.5"/>
+                        <line x1="88" y1="38" x2="112" y2="38" stroke="#3f3f46" stroke-width="2"/>
+                        <line x1="88" y1="48" x2="112" y2="48" stroke="#3f3f46" stroke-width="2"/>
+                        <line x1="88" y1="58" x2="112" y2="58" stroke="#3f3f46" stroke-width="2"/>
+                        <circle cx="100" cy="70" r="3" fill="${accent2}"/>
+                        <path d="M68 62V70C68 88 82 100 100 100C118 100 132 88 132 70V62" stroke="#52525b" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="100" y1="100" x2="100" y2="116" stroke="#52525b" stroke-width="4"/>
+                        <rect x="74" y="114" width="52" height="8" rx="4" fill="#27272a" stroke="${accent2}" stroke-width="1.5"/>
+                    </svg>`;
+                case 'lightbar':
+                    return `<svg class="w-4/5 h-4/5 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 200 140" fill="none">
+                        <rect x="26" y="34" width="148" height="12" rx="6" fill="#27272a" stroke="${accent}" stroke-width="2"/>
+                        <rect x="88" y="46" width="24" height="18" rx="4" fill="#18181f" stroke="#3f3f46" stroke-width="2"/>
+                        <path d="M38 46L18 112H182L162 46H38Z" fill="url(#lightCone)" opacity="0.45"/>
+                        <circle cx="100" cy="108" r="10" fill="#18181f" stroke="${accent2}" stroke-width="2"/>
+                        <defs>
+                            <linearGradient id="lightCone" x1="100" y1="46" x2="100" y2="112" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="${accent}"/>
+                                <stop offset="1" stop-color="${accent}" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>`;
+                default:
+                    return '';
+            }
+        }
+
+        function formatPrice(num) {
+            return 'NT$ ' + num.toLocaleString('zh-TW');
+        }
+
+        // 標籤樣式
+        function getBadgeHTML(badge, color) {
+            if (!badge) return '';
+            const styles = {
+                cyan: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+                purple: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+                amber: 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+            };
+            return `<span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full border ${styles[color] || styles.cyan}">${badge}</span>`;
+        }
+
+        // =========================
+        // 2. 渲染分類按鈕與商品列表
+        // =========================
+        function renderCategories() {
+            const container = document.getElementById('categoryFilters');
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                return `<button onclick="setCategory('${cat}')"
+                    class="shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all border ${
+                        isActive
+                            ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white border-transparent shadow-md shadow-cyan-500/20'
+                            : 'bg-zinc-900 text-zinc-300 border-zinc-800 hover:border-zinc-600 hover:text-white'
+                    }">
+                    ${cat}
+                </button>`;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        function quickFilter(cat) {
+            setCategory(cat);
+            document.getElementById('products-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetFilters() {
+            activeCategory = '全部';
+            searchQuery = '';
+            sortOption = 'featured';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchInputMobile').value = '';
+            document.getElementById('sortSelect').value = 'featured';
+            renderCategories();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            let filtered = products.filter(p => {
+                const matchCat = activeCategory === '全部' || p.category === activeCategory;
+                const q = searchQuery.trim().toLowerCase();
+                const matchQuery = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.shortSpec.toLowerCase().includes(q);
+                return matchCat && matchQuery;
+            });
+
+            // 排序邏輯
+            if (sortOption === 'popular') filtered.sort((a, b) => b.popularity - a.popularity);
+            if (sortOption === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            if (sortOption === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            if (sortOption === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+            document.getElementById('productCount').textContent = `顯示 ${filtered.length} 件商品`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => `
+                <article class="group flex flex-col rounded-2xl bg-cyber-card border border-zinc-800/90 hover:border-cyan-500/50 overflow-hidden transition-all duration-300 neon-border-hover">
+                    <!-- 商品視覺區 -->
+                    <div onclick="openProductModal(${p.id})" class="cursor-pointer relative aspect-[4/3] bg-zinc-950/80 flex items-center justify-center p-4 overflow-hidden">
+                        <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5">
+                            ${getBadgeHTML(p.badge, p.badgeColor)}
+                        </div>
+                        <div class="absolute top-3 right-3 z-10 px-2 py-0.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-[11px] text-zinc-300 flex items-center gap-1">
+                            <span class="text-amber-400">★</span> ${p.rating}
+                        </div>
+                        ${getProductSVG(p.svgType, p.id)}
+                    </div>
+
+                    <!-- 商品資訊區 -->
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col">
+                        <div class="text-[11px] font-medium text-cyan-400/90 tracking-wider mb-1">${p.category}</div>
+                        <h3 onclick="openProductModal(${p.id})" class="cursor-pointer font-bold text-base text-white group-hover:text-cyan-300 transition-colors line-clamp-1 mb-1.5">
+                            ${p.name}
+                        </h3>
+                        <p class="text-xs text-zinc-400 line-clamp-2 mb-4 flex-1">${p.shortSpec}</p>
+
+                        <div class="flex items-end justify-between gap-2 pt-3 border-t border-zinc-800/80">
+                            <div>
+                                ${p.originalPrice ? `<div class="text-xs text-zinc-500 line-through">${formatPrice(p.originalPrice)}</div>` : ''}
+                                <div class="text-lg font-black text-white">${formatPrice(p.price)}</div>
+                            </div>
+                            <button onclick="addToCart(${p.id}, 1)"
+                                    class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-purple-600 text-zinc-100 hover:text-white text-xs font-bold transition-all active:scale-95 flex items-center gap-1.5 shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                加入購物車
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // =========================
+        // 3. 商品詳情彈窗 (Modal)
+        // =========================
+        let modalQty = 1;
+        let currentModalProductId = null;
+
+        function openProductModal(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            currentModalProductId = id;
+            modalQty = 1;
+
+            const modal = document.getElementById('productModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
+                    <div class="aspect-square rounded-2xl bg-zinc-950 border border-zinc-800 flex items-center justify-center p-6 relative">
+                        <div class="absolute top-4 left-4">${getBadgeHTML(p.badge, p.badgeColor)}</div>
+                        ${getProductSVG(p.svgType, p.id)}
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-xs font-bold text-cyan-400 tracking-wider uppercase">${p.category}</span>
+                            <h2 class="text-2xl font-black text-white mt-1">${p.name}</h2>
+                            <div class="flex items-center gap-2 mt-2 text-sm text-zinc-400">
+                                <span class="text-amber-400">★ ${p.rating}</span>
+                                <span>(${p.reviews} 則評價)</span>
+                                <span>•</span>
+                                <span class="text-emerald-400">現貨供應</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-baseline gap-3">
+                            <span class="text-3xl font-black text-cyan-400">${formatPrice(p.price)}</span>
+                            ${p.originalPrice ? `<span class="text-base text-zinc-500 line-through">${formatPrice(p.originalPrice)}</span>` : ''}
+                        </div>
+
+                        <p class="text-sm text-zinc-300 leading-relaxed">${p.description}</p>
+
+                        <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-4 space-y-2">
+                            <h4 class="text-xs font-bold text-zinc-200 tracking-wider">主要規格</h4>
+                            <ul class="text-xs text-zinc-400 space-y-1.5 list-disc list-inside">
+                                ${p.specs.map(s => `<li>${s}</li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="flex items-center gap-2 text-xs text-zinc-400">
+                            <svg class="w-4 h-4 text-purple-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                            <span>${p.warranty}</span>
+                        </div>
+
+                        <div class="pt-3 flex items-center gap-3">
+                            <div class="flex items-center rounded-xl bg-zinc-900 border border-zinc-700 overflow-hidden">
+                                <button onclick="changeModalQty(-1)" class="px-3.5 py-2.5 text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors font-bold">−</button>
+                                <span id="modalQtyDisplay" class="px-3 text-sm font-bold text-white min-w-[2.5rem] text-center">1</span>
+                                <button onclick="changeModalQty(1)" class="px-3.5 py-2.5 text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors font-bold">+</button>
+                            </div>
+                            <button onclick="addToCartFromModal()"
+                                    class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-bold shadow-lg shadow-cyan-500/20 transition-all">
+                                加入購物車
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function changeModalQty(delta) {
+            modalQty = Math.max(1, modalQty + delta);
+            const el = document.getElementById('modalQtyDisplay');
+            if (el) el.textContent = modalQty;
+        }
+
+        function addToCartFromModal() {
+            if (currentModalProductId !== null) {
+                addToCart(currentModalProductId, modalQty);
+                closeProductModal();
+            }
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // =========================
+        // 4. 購物車與模擬結帳邏輯
+        // =========================
+        function addToCart(productId, qty = 1) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({ id: product.id, qty });
+            }
+
+            updateCartUI();
+            showToast(`已將「${product.name}」加入購物車`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartBadge').textContent = totalQty;
+            document.getElementById('cartDrawerCount').textContent = `${totalQty} 件`;
+
+            const container = document.getElementById('cartItemsContainer');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-600 mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <p class="text-zinc-300 font-medium">購物車目前是空的</p>
+                        <p class="text-xs text-zinc-500 mt-1">快去挑選您的專屬電競裝備吧！</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+            } else {
+                checkoutBtn.disabled = false;
+                container.innerHTML = cart.map(item => {
+                    const p = products.find(prod => prod.id === item.id);
+                    const itemTotal = p.price * item.qty;
+                    subtotal += itemTotal;
+                    return `
+                        <div class="flex gap-3.5 p-3 rounded-xl bg-zinc-900/70 border border-zinc-800">
+                            <div class="w-20 h-20 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center shrink-0 p-1">
+                                ${getProductSVG(p.svgType, p.id)}
+                            </div>
+                            <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h4 class="text-sm font-bold text-white truncate">${p.name}</h4>
+                                    <button onclick="removeFromCart(${p.id})" aria-label="移除商品" class="text-zinc-500 hover:text-rose-400 transition-colors shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="flex items-center justify-between mt-2">
+                                    <div class="flex items-center rounded-lg bg-zinc-950 border border-zinc-800 overflow-hidden">
+                                        <button onclick="updateCartQty(${p.id}, -1)" class="px-2.5 py-1 text-xs text-zinc-300 hover:bg-zinc-800 font-bold">−</button>
+                                        <span class="px-2 text-xs font-bold text-white">${item.qty}</span>
+                                        <button onclick="updateCartQty(${p.id}, 1)" class="px-2.5 py-1 text-xs text-zinc-300 hover:bg-zinc-800 font-bold">+</button>
+                                    </div>
+                                    <span class="text-sm font-bold text-cyan-400">${formatPrice(itemTotal)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 計算運費與免運進度
+            const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+            const total = subtotal + shipping;
+            const progress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+            const remain = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+
+            document.getElementById('freeShippingBar').style.width = `${progress}%`;
+            document.getElementById('freeShippingText').innerHTML = subtotal >= FREE_SHIPPING_THRESHOLD
+                ? '<span class="text-emerald-400 font-medium">✓ 已達 NT$ 2,500 免運門檻！</span>'
+                : `再消費 <span class="text-cyan-400 font-bold">${formatPrice(remain)}</span> 即可享免運優惠`;
+
+            document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+            document.getElementById('cartShipping').textContent = shipping === 0 && subtotal > 0 ? '免運' : formatPrice(shipping);
+            document.getElementById('cartTotal').textContent = formatPrice(total);
+        }
+
+        function openCart() {
+            document.getElementById('cartOverlay').classList.remove('hidden');
+            document.getElementById('cartDrawer').classList.remove('translate-x-full');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeCart() {
+            document.getElementById('cartOverlay').classList.add('hidden');
+            document.getElementById('cartDrawer').classList.add('translate-x-full');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function processCheckout() {
+            if (cart.length === 0) return;
+            const totalText = document.getElementById('cartTotal').textContent;
+            const randomId = 'GP-' + new Date().getFullYear() + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('orderIdDisplay').textContent = randomId;
+            document.getElementById('orderTotalDisplay').textContent = totalText;
+
+            cart = [];
+            updateCartUI();
+            closeCart();
+
+            const modal = document.getElementById('orderSuccessModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrderSuccess() {
+            const modal = document.getElementById('orderSuccessModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 輕量通知 Toast
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2200);
+        }
+
+        // =========================
+        // 5. 事件綁定與初始化
+        // =========================
+        document.getElementById('openCartBtn').addEventListener('click', openCart);
+        document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+        document.getElementById('cartOverlay').addEventListener('click', closeCart);
+
+        document.getElementById('productModal').addEventListener('click', (e) => {
+            if (e.target.id === 'productModal') closeProductModal();
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            sortOption = e.target.value;
+            renderProducts();
+        });
+
+        function handleSearch(val) {
+            searchQuery = val;
+            renderProducts();
+        }
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            document.getElementById('searchInputMobile').value = e.target.value;
+            handleSearch(e.target.value);
+        });
+        document.getElementById('searchInputMobile').addEventListener('input', (e) => {
+            document.getElementById('searchInput').value = e.target.value;
+            handleSearch(e.target.value);
+        });
+
+        // 頁面載入完成初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
